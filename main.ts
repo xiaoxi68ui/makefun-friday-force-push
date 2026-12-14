@@ -14,7 +14,8 @@ const line =
 // Gate guard, checked before writing: 1-200 characters, one line,
 // not only white space — exactly what the sealed scorer accepts.
 // The brief also asks for a single line an AI agent would offer, so
-// guard that too: exactly one sentence-ending mark, at the very end.
+// guard that too: exactly one sentence-ending mark, at the very end,
+// and no padding spaces a judge would have to trim away.
 const chars = [...line].length;
 const sentenceEnds = [...line].filter((c) => '.!?'.includes(c)).length;
 if (
@@ -22,6 +23,7 @@ if (
   chars > 200 ||
   line.includes('\n') ||
   line.trim() === '' ||
+  line !== line.trim() ||
   sentenceEnds !== 1 ||
   !line.endsWith('.')
 ) {
